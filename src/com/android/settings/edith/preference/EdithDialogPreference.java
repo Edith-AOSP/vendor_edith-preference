@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.settings.custom.preference;
+package com.android.settings.edith.preference;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -27,24 +27,24 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.DialogPreference;
 
-public class CustomDialogPreference<T extends DialogInterface> extends DialogPreference {
+public class EdithDialogPreference<T extends DialogInterface> extends DialogPreference {
 
-    private CustomPreferenceDialogFragment mFragment;
+    private EdithPreferenceDialogFragment mFragment;
 
-    public CustomDialogPreference(Context context, AttributeSet attrs, int defStyleAttr,
+    public EdithDialogPreference(Context context, AttributeSet attrs, int defStyleAttr,
             int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
 
-    public CustomDialogPreference(Context context, AttributeSet attrs, int defStyleAttr) {
+    public EdithDialogPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
     }
 
-    public CustomDialogPreference(Context context, AttributeSet attrs) {
+    public EdithDialogPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public CustomDialogPreference(Context context) {
+    public EdithDialogPreference(Context context) {
         super(context);
     }
 
@@ -89,7 +89,7 @@ public class CustomDialogPreference<T extends DialogInterface> extends DialogPre
         return null;
     }
 
-    private void setFragment(CustomPreferenceDialogFragment fragment) {
+    private void setFragment(EdithPreferenceDialogFragment fragment) {
         mFragment = fragment;
     }
 
@@ -97,18 +97,18 @@ public class CustomDialogPreference<T extends DialogInterface> extends DialogPre
         return true;
     }
 
-    public static class CustomPreferenceDialogFragment extends PreferenceDialogFragmentCompat {
+    public static class EdithPreferenceDialogFragment extends PreferenceDialogFragmentCompat {
 
-        public static CustomPreferenceDialogFragment newInstance(String key) {
-            final CustomPreferenceDialogFragment fragment = new CustomPreferenceDialogFragment();
+        public static EdithPreferenceDialogFragment newInstance(String key) {
+            final EdithPreferenceDialogFragment fragment = new EdithPreferenceDialogFragment();
             final Bundle b = new Bundle(1);
             b.putString(ARG_KEY, key);
             fragment.setArguments(b);
             return fragment;
         }
 
-        private CustomDialogPreference getCustomizablePreference() {
-            return (CustomDialogPreference) getPreference();
+        private EdithDialogPreference getCustomizablePreference() {
+            return (EdithDialogPreference) getPreference();
         }
 
         private class OnDismissListener implements View.OnClickListener {
@@ -122,7 +122,7 @@ public class CustomDialogPreference<T extends DialogInterface> extends DialogPre
 
             @Override
             public void onClick(View view) {
-                CustomPreferenceDialogFragment.this.onClick(mDialog, mWhich);
+                EdithPreferenceDialogFragment.this.onClick(mDialog, mWhich);
                 if (getCustomizablePreference().onDismissDialog(mDialog, mWhich)) {
                     mDialog.dismiss();
                 }

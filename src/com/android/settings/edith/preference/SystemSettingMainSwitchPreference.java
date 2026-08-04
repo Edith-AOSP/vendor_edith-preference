@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.android.settings.custom.preference;
+package com.android.settings.edith.preference;
 
 import android.content.Context;
 import android.provider.Settings;
